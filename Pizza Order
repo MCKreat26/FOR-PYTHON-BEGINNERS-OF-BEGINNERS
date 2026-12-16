@@ -1,0 +1,65 @@
+import random
+
+menu = {
+    "cheese": 3.50,
+    "buffalo": 4,
+    "pepperoni": 3.75,
+}
+
+toppings = ["chicken", "ranch", "spicy sauce"]
+
+def print_reciept(name, flavor, slices, top_ask, total):
+    print("Order summary")
+    print("_______" + name + " receipt" +  "_______")
+    print(flavor)
+    print(slices, "slices")
+    print(top_ask)
+    print("TOTAL: $", total)
+
+
+name = input("What is your name? ")
+print("WELCOME TO MAX'S PIZZA " + name.upper() + "!")
+
+while True:
+    flavor = input("What flavor do you want? ").lower().strip()
+    if flavor in menu:
+        print("NICEEEEE good choice!")
+        break
+    elif flavor not in menu:
+        print("Sorry, we don't have that flavor: we only have cheese, buffalo, pepperoni")
+
+while True:
+    try:
+        slices = int(input("How many slices do you want? "))
+        if slices > 0:
+            break
+        else:
+            print("order at least one please ")
+    except ValueError:
+        print("Sorry, only numbers allowed!")
+for i in range(1, slices + 1):
+    print("making slice", i, "...")
+
+
+
+while True:
+    randomguess = input("wud u like to have a random topping? (yes/no)  ").lower().strip()
+    if randomguess == "yes":
+        top_ask = random.choice(toppings)
+        print("here is ur: " + top_ask + " slice!" )
+        break
+    elif randomguess == "no":
+            while True:
+                top_ask = input("what topping wud u like: ").lower().strip()
+                if top_ask in toppings:
+                    if top_ask == "chicken":
+                        print("here is ur: " + flavor + " "  +  "chicken (extra protein very tuff) slice")
+                        break
+                    elif top_ask in toppings:
+                        print("here is ur: " + flavor + " " + top_ask + " " +  "slice!")
+                    break
+                else:
+                    print("don't got those topping, only have chicken, ranch, spicy sauce")
+            break
+total = menu[flavor] * slices
+print_reciept(name, flavor, slices, top_ask, total)
