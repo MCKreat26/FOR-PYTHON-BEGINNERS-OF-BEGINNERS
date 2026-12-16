@@ -1,0 +1,123 @@
+import random
+
+zones = {
+    "volcano": 1,
+    "desert": 1,
+    "jungle": 1,
+    "tundra": 1,
+}
+monsters = {
+    "volcano": ["lava monster"] * 7 + ["fire phoenix"] * 1 + ["magma cube"] * 6,
+    "desert": ["sand worm"] * 6 + ["sand beast"] * 7 + ["sand yeti"] * 2,
+    "jungle": ["vine swinger"] * 8 + ["tree hugger"] * 2 + ["swamp goo"] * 7,
+    "tundra": ["snow yeti"] * 6 + ["snow tiger"] * 7 + ["groomf"] * 3,
+}
+
+rare_monsters = ["fire phoenix", "groomf", "sand yeti", "swamp goo"]
+
+RED = "\033[91m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+BLUE = "\033[94m"
+PURPLE = "\033[95m"
+CYAN = "\033[96m"
+RESET = "\033[0m"
+
+def training_summary(name, zones_ask1, zone_ask2, catches, bank, rarities):
+    print("\n__________" + name.upper() + " TRAINING SUMMARY__________")
+    print(f" {CYAN}" + zone_ask1 + " " + f"{CYAN}explored")
+    print(zone_ask2 + f"{CYAN} explored")
+    print(catches, f"{RED} caught")
+    print(bank, f"{RED} traps used")
+    print(f"{YELLOW}rare monsters caught: ", rarities)
+
+
+bank = 12
+name = input("Enter your name: ")
+print("Greetings, " + name + "!")
+
+while True:
+    zone_ask1 = input("\033[0mHello young monster catcher, u are here to complete ur training, choose a following zone to begin: ").lower().strip()
+    if zone_ask1 in zones:
+        print("ok, you'll begin ur training in the: " + zone_ask1)
+        break
+    else:
+        print("\033[91m u can only train in the volcano, jungle, tundra, desert")
+
+
+while True:
+    zone_ask2 =  input("\033[0mwhat other zone wud u like to set traps in? ")
+    if zone_ask2 in zones:
+            if zone_ask2 == zone_ask1:
+                print("\033[91m alr training there pick another: ")
+            elif zone_ask2 != zone_ask1:
+                print("ok, you'll also train there")
+                break
+    elif zone_ask2 not in zones:
+        print("\033[0mthe only zones available to u rn are tundra, desert, jungle, and volcano")
+#traps for zone 1
+while True:
+    try:
+        trap_ask1 = int(input("\033[0mhow many traps wud u like to set in first zone? U have 12: "))
+        if trap_ask1 <= 0:
+            print("\033[91mu need at least one trap ")
+        elif trap_ask1 >= bank:
+            print("\033[91mu have too many traps for ur current amount")
+        else:
+            bank -= trap_ask1
+            for i in range(1, trap_ask1 + 1):
+                print("\03393mtrap #", i, "being planted")
+            break
+    except ValueError:
+        print("\033[91msorry u can only put numbers for traps (u have 12): ")
+
+
+#traps for zone 2
+while True:
+    try:
+        trap_ask2 = int(input("\033[0mhow many traps wud u like to set for zone 2? U have " +  str(bank) + ": "))
+        if trap_ask2 <= 0:
+            print("\033[91mu need to put at least one trap")
+        elif trap_ask2 > bank:
+            print("\033[91mu have too many traps for ur current amount")
+        else:
+            bank -= trap_ask2
+            for i in range(1, trap_ask2 + 1):
+                print("\033[93mtrap #", i, "being planted")
+            break
+    except ValueError:
+        print("\033[91msorry u can only put numbers for traps (u have 12): ")
+
+
+rarities = 0
+catches = []
+for i in range(1, trap_ask1 + 1):
+    caught = random.choice(monsters[zone_ask1])
+    catches.append(caught)
+    if caught in rare_monsters:
+        confirm = f"{YELLOW}(rare)"
+        rarities += 1
+    else:
+        confirm = f"{RESET}(not rare)"
+    monsters[zone_ask1].remove(caught)
+    print(f"\n{PURPLE}In the " + zone_ask1 + " u caught: " + caught + confirm)
+
+
+
+for i in range(1, trap_ask2 + 1):
+    caught = random.choice(monsters[zone_ask2])
+    catches.append(caught)
+    if caught in rare_monsters:
+       confirm = f"{YELLOW}(rare)"
+       rarities += 1
+    else:
+       confirm = f"{RESET}(not rare)"
+    monsters[zone_ask2].remove(caught)
+    print(f"\n{PURPLE}in the " + zone_ask2 + " u caught: " + caught + confirm)
+
+training_summary(name, zone_ask1, zone_ask2, catches, bank, rarities)
+
+
+
+
+
