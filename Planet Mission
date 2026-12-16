@@ -1,0 +1,126 @@
+import random
+ #Variables
+RED = "\033[0;31m"
+GREEN = "\033[0;32m"
+YELLOW = "\033[0;33m"
+BLUE = "\033[0;34m"
+PURPLE = "\033[0;35m"
+CYAN = "\033[0;36m"
+RESET = "\033[0;0m"
+
+planets = {
+    "mars": 2,
+    "neptune": 3,
+    "nebulus": 4,
+    "zorg": 5,
+}
+
+loot = {
+    "mars": ["rusty scraps"] * 10 + ["cool rocks"] * 7 + ["perseverance droid"] * 1,
+    "neptune": ["diamond"] * 5 + [" diamond dust green mist"] * 3 + ["floating alien UFO scraps"] * 2,
+    "nebulus": ["alien scraps"] * 9 + ["alien crystal"] * 3 + ["alien core"] * 2,
+    "zorg": ["zorg scraps"] * 5 + ["zorg crystal"] * 3 + ["zorg core"] * 2 + ["zorg alien corpse"] * 1,
+}
+
+rareststuff = ["perseverance droid", "floating alien UFO scraps", "alien core", "zorg alien corpse"]
+
+#FUNCTION AT END
+def missions_summary(pilot, planet1, planet2, inventory, scan1, scan2, rareitems):
+    print(f"\n{PURPLE}_________" + pilot.upper() + "'S " + "MISSION SUMMARY:___________")
+    print(f"{GREEN}" + planet1 + " explored")
+    print(f"{GREEN}" + planet2 + " explored")
+    print(f"{RED}" + str(scan1) + " fuel used for: " + planet1) #NOTE: converted scan1 to str because u can't use '+' with int
+    print(f"{RED}" + str(scan2) + " fuel used for: " + planet2)
+    print(f"{CYAN}", inventory, "collected")
+    for item in rareitems:
+        print(f"{YELLOW} RARE STUFF: " + item)
+#INTRO
+pilot = input("Hello pilot, what is ur name: ")
+print("HELLO PILOT" + " " + pilot.upper())
+
+#PICKING PLANET 1
+while True:
+    planet1 = input("What planet would u like to explore first? ").lower().strip()
+    if planet1 in planets:
+        print("Get ready to explore: " + planet1)
+        break
+    else:
+        print(f"{RED}The options are mars, neptune, nebulus and zorg{RESET}")
+#PICKING PLANET 2
+while True:
+    planet2 = input("What planet would u like to explore second? ").lower().strip()
+    if planet2 == planet1:
+        print(f"{RED}U are already exploring there{RESET}")
+    elif planet2 in planets:
+        print("Get ready to ALSO explore: " + planet2)
+        break
+    else:
+        print(f"{RED}The only options are mars, neptune, nebulus and zorg{RESET}")
+
+scan_fuel1 = 12
+#FUEL USE FOR SCAN1 (using variable above)
+while True:
+    try:
+     scan1 = int(input("How much scan fuel would u like to use for:" + planet1 + "? (U have 12: ) "))
+     if scan1 > scan_fuel1 or scan1 == 12:
+         print(f"{RED}THAT'S TOO MUCH FOR WHAT U HAVE{RESET}")
+     elif scan1 == 0:
+         print(f"{RED}AT LEAST ONE{RESET}")
+     elif scan1 < 0:
+         print(f"{RED}ONLY POSITIVE NUMBERS PLEASE{RESET}")
+     elif scan1 > 0:
+         for i in range(1, scan1 + 1):
+            print(f"{PURPLE}scanning: " + planet1 + str(i) + "scan 1..." + f"{RESET}...")
+         break
+    except ValueError:
+        print(f"{RED}ONLY NUMBERS PLEASE{RESET}")
+
+scan_fuel2 = 12 - int(scan1)
+#FUEL USE FOR SCAN2 (fuel is above)
+while True:
+    try:
+        scan2 = int(input("How much scan fuel for: " + planet2 + "? (U have: " + str(scan_fuel2) + "): "))
+        if scan2 > scan_fuel2:
+            print(f"{RED}U DON'T HAVE THAT MUCH SCAN FUEL{RESET}")
+        elif scan2 == 0:
+            print(f"{RED}AT LEAST ONE{RESET}")
+        elif scan2 < 0:
+            print(f"{RED}ONLY POSITIVE NUMBERS PLEASE{RESET}")
+        elif scan2 > 0:
+            for i in range(1, scan2 + 1):
+                print(f"{PURPLE}scanning:  " + planet2 + str(i) + "scan 2... " + f"{RESET}")
+            break
+    except ValueError:
+        print(f"{RED}ONLY NUMBERS PLEASE{RESET}")
+
+#EMPTY LISTS: that fill up (.append)
+inventory = []
+rarecount = 0
+rareitems = []
+
+for x in range(1, scan1 + 1):
+   found1 = random.choice(loot[planet1]) #Chooses random loot from planet1 selection
+   print(f"\n{BLUE}" + planet1 + ": " + found1 + " collected" + f"{RESET}")
+   inventory.append(found1) #adds to list of found1 items
+   loot[planet1].remove(found1) #removes "found1" items from "loot" from "planet1"
+   if found1 in rareststuff:
+       rareitems.append(found1) #puts in the list rare items the "rare" found1 u got
+       print(f"\n{BLUE}" + found1 +  f"{YELLOW} RARE" + f"{RESET}")
+#same but for scan2
+for y in range(1, scan2 + 1):
+    found2 = random.choice(loot[planet2])
+    print(f"\n{BLUE}" + planet2 + ": " + found2 + " collected" + f"{RESET}")
+    inventory.append(found2)
+    loot[planet2].remove(found2)
+    if found2 in rareststuff:
+        rareitems.append(found2)
+        print(f"\n{YELLOW}" + found2 + " RARE" + f"{RESET}")
+
+missions_summary(pilot, planet1, planet2, inventory, scan1, scan2, rareitems)
+
+
+
+
+
+
+
