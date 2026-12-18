@@ -1,0 +1,90 @@
+
+
+# CODING EXAMPLE
+
+goodnames = ["Max", "Bob", "John"]
+
+prices_for_food = {
+    "pizza": 3,
+    "burger": 4,
+    "hot dog": 2,
+}
+
+cheap_prices = {
+    "pizza": 2,
+    "burger": 3,
+    "hot dog": 1,
+}
+
+stuff = {
+        "burger": 0,
+        "hot dog": 0,
+        "pizza": 0,
+}
+
+user_items = []
+food_items = ["pizza", "burger", "hot dog"]
+
+name = input("What is your name? ").title().strip()
+print("HELLO, " + name.upper())
+
+
+while True:
+    choice = input("U can either have pizza, burger, or hot dog: ").lower().strip()
+    if choice not in food_items:
+        print("Must choose one of food items")
+    elif choice in food_items:
+        stuff[choice] = 1#stuff[choice] = 1
+# goes into the stuff dictionary, finds the key matching whatever the user typed for choice, and sets its value to 1.
+        break
+
+while True:
+    yesno = input("Ok, ur on ur way, wud u like anything else (yes/no)? ").lower().strip()
+    if yesno == "no":
+        print("Ok, ur on ur way")
+        break
+    elif yesno == "yes":
+        break
+    else:
+        print("must be yes or no")
+
+
+
+while yesno == "yes":
+    anotchoice = input("U can either have pizza, burger, or hot dog: ").lower().strip()
+    if anotchoice in food_items:
+        poof = input("is that all?: ").lower().strip()
+        if poof == "yes":
+            stuff[anotchoice] += 1
+            user_items.append(anotchoice)
+            print(stuff)
+            break
+        elif poof == "no":
+            stuff[anotchoice] += 1
+            user_items.append(anotchoice)
+            print("Ok what else? ")
+        else:
+            while poof != "yes" or poof != "no":
+                print("must be yes or no")
+                break
+    elif anotchoice not in food_items:
+        print("must be in menu")
+
+
+# pick which price dictionary to use
+if name in goodnames:
+    print("OK U GET CHEAPER PRICES (cus ur name)")
+
+else:
+    print("Sorry, you can't get cheap prices")
+
+#Calculate the total using the pattern from earlier!
+total = 0
+print("\n--- RECEIPT ---")
+for item, qty in stuff.items():
+    if qty > 0:  # Only show items they actually ordered
+        item_cost = cheap_prices[item] * qty
+        print(f"{qty}x {item}: ${item_cost}")
+        total += item_cost
+
+print(f"Total: ${total}")
