@@ -37,56 +37,56 @@ name = input("Enter your name: ")
 print("Greetings, " + name + "!")
 
 while True:
-    zone_ask1 = input("\033[0mHello young monster catcher, u are here to complete ur training, choose a following zone to begin: ").lower().strip()
+    zone_ask1 = input(f"{RESET}Hello young monster catcher, u are here to complete ur training, choose a following zone to begin: ").lower().strip()
     if zone_ask1 in zones:
         print("ok, you'll begin ur training in the: " + zone_ask1)
         break
     else:
-        print("\033[91m u can only train in the volcano, jungle, tundra, desert")
+        print(f"{RED} u can only train in the volcano, jungle, tundra, desert")
 
 
 while True:
-    zone_ask2 =  input("\033[0mwhat other zone wud u like to set traps in? ")
+    zone_ask2 =  input(f"{RED}what other zone wud u like to set traps in? ")
     if zone_ask2 in zones:
             if zone_ask2 == zone_ask1:
-                print("\033[91m alr training there pick another: ")
+                print(f"{RED}alr training there pick another: ")
             elif zone_ask2 != zone_ask1:
                 print("ok, you'll also train there")
                 break
     elif zone_ask2 not in zones:
-        print("\033[0mthe only zones available to u rn are tundra, desert, jungle, and volcano")
+        print(f"{RESET}the only zones available to u rn are tundra, desert, jungle, and volcano")
 #traps for zone 1
 while True:
     try:
-        trap_ask1 = int(input("\033[0mhow many traps wud u like to set in first zone? U have 12: "))
+        trap_ask1 = int(input(f"{RESET}how many traps wud u like to set in first zone? U have 12: "))
         if trap_ask1 <= 0:
-            print("\033[91mu need at least one trap ")
+            print(f"{RED} need at least one trap ")
         elif trap_ask1 >= bank:
-            print("\033[91mu have too many traps for ur current amount")
+            print(f"{RED} have too many traps for ur current amount")
         else:
             bank -= trap_ask1
             for i in range(1, trap_ask1 + 1):
-                print("\03393mtrap #", i, "being planted")
+                print(f"{RED}trap #", i, "being planted")
             break
     except ValueError:
-        print("\033[91msorry u can only put numbers for traps (u have 12): ")
+        print(f"{RED}sorry u can only put numbers for traps (u have 12): ")
 
 
 #traps for zone 2
 while True:
     try:
-        trap_ask2 = int(input("\033[0mhow many traps wud u like to set for zone 2? U have " +  str(bank) + ": "))
+        trap_ask2 = int(input(f"{RESET}how many traps wud u like to set for zone 2? U have " +  str(bank) + ": "))
         if trap_ask2 <= 0:
-            print("\033[91mu need to put at least one trap")
+            print(f"{RED} need to put at least one trap")
         elif trap_ask2 > bank:
-            print("\033[91mu have too many traps for ur current amount")
+            print(f"{RED} have too many traps for ur current amount")
         else:
             bank -= trap_ask2
             for i in range(1, trap_ask2 + 1):
-                print("\033[93mtrap #", i, "being planted")
+                print(f"{PURPLE}trap #", i, "being planted")
             break
     except ValueError:
-        print("\033[91msorry u can only put numbers for traps (u have 12): ")
+        print(f"{RED}sorry u can only put numbers for traps (u have 12): ")
 
 
 rarities = 0
