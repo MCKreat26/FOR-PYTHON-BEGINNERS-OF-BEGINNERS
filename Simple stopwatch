@@ -1,0 +1,11 @@
+import time
+
+def stopwatch():
+    input("Press Enter to start...")
+    start_time = time.time()
+    input("Press Enter to stop...")
+    end_time = time.time()
+    elapsed = end_time - start_time
+
+    print("Elapsed time: ", round(elapsed,2), "seconds") #the round elapsed 2 means rounding the seconds to 2 decimal numbers
+stopwatch()
