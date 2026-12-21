@@ -1,0 +1,87 @@
+import json
+import random
+
+
+# 1. Parent Class & Inheritance (Lesson 15)
+class Pet:
+
+  def __init__(self, name, power):
+    if power <= 0:
+      raise ValueError("Power must be positive!")
+    self.name = name
+    self.power = power
+
+  def __repr__(self):
+    return f"{self.name} (Power: {self.power:.2f})"
+
+  def train(self):
+    self.power += 3
+
+
+class MegaPet(Pet):
+
+  def train(self):
+    super().train()  # Runs Pet.train() (+3)
+    self.power += 2  # Extra +2 boost for MegaPet
+
+
+# 2. Safe Dictionaries & f-Strings (Lessons 11 & 12)
+normal_pets = {"sparky": 8.0, "bubbles": 7.5}
+rare_pets = {"inferno": 15.0}
+all_pets = normal_pets | rare_pets
+
+print(f"{' PICK YOUR PET ':*^30}")
+for pet_name, pwr in all_pets.items():
+  print(f"- {pet_name:<12} Power: {pwr:.2f}")
+
+# 3. Input Validation (Lessons 1-10 + try/except)
+while True:
+  choice = input("Choose a pet: ").lower().strip()
+  start_power = all_pets.get(choice)
+  if start_power is not None:
+    break
+  print("Not in the shop! Try again.")
+
+while True:
+  try:
+    rounds = int(input("How many training rounds? "))
+    if rounds > 0:
+      break
+    print("Pick at least 1 round!")
+  except ValueError:
+    print("Numbers only!")
+
+# Create the Pet object
+if choice in rare_pets:
+  my_pet = MegaPet(choice.upper(), start_power)
+else:
+  my_pet = Pet(choice.upper(), start_power)
+
+# 4. Loop, Random Events, Sets & List Comprehension (Lesson 13)
+rewards = ["gold bone"] * 4 + ["star badge"] * 2 + ["crown"] * 1
+bag = []
+unique_rewards = set()
+
+for i in range(1, rounds + 1):
+  my_pet.train()
+  drop = random.choice(rewards)
+  bag.append(drop)
+  unique_rewards.add(drop)
+  print(f"Round {i}: {my_pet} -> found {drop}!")
+
+rare_drops = [item for item in bag if item == "crown"]
+
+print(f"\n{' SUMMARY ':*^30}")
+for num, item in enumerate(bag, start=1):
+  print(f"{num}. {item}")
+print(f"Unique items: {unique_rewards} | Crowns won: {len(rare_drops)}")
+
+# 5. Save to JSON (Lesson 14)
+save_data = {"pet": my_pet.name, "final_power": my_pet.power, "bag": bag}
+with open("pet_save.json", "w+", encoding="utf8") as file:
+ # * ** with open("pet\_save.json", "w+", encoding="utf8") as file: **
+#opens( or creates) a file named pet_save.json` in write mode(`"w+"`)
+ # and guarantees Python closes it safely as soon as the indented block finishes.
+  file.write(json.dumps(save_data))
+  #* ** file.write(json.dumps(save\_data)) ** converts
+#the Python dictionary into a JSON text string and writes iti nto the file.
